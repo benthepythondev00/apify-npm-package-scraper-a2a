@@ -1,0 +1,81 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "npm Package Scraper A2A Server",
+      "description": "Self-hostable A2A v1.0 Agent Card and JSON-RPC 2.0 server for the npm Package Scraper Apify Actor. Exposes skills npm-package-scraper.get_packages and npm-package-scraper.packages_summary over npm registry package data: downloads, dependencies, maintainers, license and quality scores.",
+      "codeRepository": "https://github.com/benthepythondev00/apify-npm-package-scraper-a2a",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.9+",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "benthepythondev",
+        "url": "https://apify.com/benthepythondev"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "📦 npm Package Scraper - Downloads & Dependencies",
+        "description": "Extract npm package data with download stats, dependencies, maintainers, and quality scores. Search by keyword, author, or get popular packages. Perfect for JavaScript ecosystem research, competitor tracking, and dependency analysis. Fast API-based extraction, pay-per-result.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cloud",
+        "url": "https://apify.com/benthepythondev/npm-package-scraper",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Actor Start event (Apify Free tier)",
+            "price": "0.00005",
+            "priceCurrency": "USD",
+            "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+            "url": "https://apify.com/benthepythondev/npm-package-scraper"
+          },
+          {
+            "@type": "Offer",
+            "name": "result event (Apify Free tier)",
+            "price": "0.002",
+            "priceCurrency": "USD",
+            "description": "Single result in the default dataset.",
+            "url": "https://apify.com/benthepythondev/npm-package-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "npm Package Scraper A2A Server",
+      "description": "A2A v1.0 agent endpoint serving /.well-known/agent-card.json and JSON-RPC 2.0 at /a2a, returning npm package rows with downloads, dependencies, maintainers, license, TypeScript types flag and quality scores through the npm Package Scraper Apify Actor.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "softwareVersion": "1.0.12",
+      "url": "https://apify-npm-package-scraper-a2a.example.com/a2a",
+      "downloadUrl": "https://github.com/benthepythondev00/apify-npm-package-scraper-a2a",
+      "isAccessibleForFree": true,
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Actor Start event (Apify Free tier)",
+          "price": "0.00005",
+          "priceCurrency": "USD",
+          "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+          "url": "https://apify.com/benthepythondev/npm-package-scraper"
+        },
+        {
+          "@type": "Offer",
+          "name": "result event (Apify Free tier)",
+          "price": "0.002",
+          "priceCurrency": "USD",
+          "description": "Single result in the default dataset.",
+          "url": "https://apify.com/benthepythondev/npm-package-scraper"
+        }
+      ],
+      "provider": {
+        "@type": "Organization",
+        "name": "benthepythondev",
+        "url": "https://apify.com/benthepythondev"
+      }
+    }
+  ]
+}

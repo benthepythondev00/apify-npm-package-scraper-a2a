@@ -1,0 +1,75 @@
+# npm Package Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the npm Package Scraper Apify Actor, returning npm registry package rows (weekly and monthly downloads, dependencies, maintainers, license, TypeScript types flag and quality scores) and deterministic package summaries.
+
+## What it is
+
+npm Package Scraper A2A is a self-hostable A2A v1.0 agent for npm package data. It wraps the public Apify Actor at https://apify.com/benthepythondev/npm-package-scraper. AI agents discover it at `/.well-known/agent-card.json`, read its two skills, and call `POST /a2a` with JSON-RPC 2.0. No npm login or API key is required beyond an Apify token.
+
+## Skills
+
+- `npm-package-scraper.get_packages`: run the Actor and return npm package rows. Input maps directly to the Actor input schema: scrapeMode (popular, search, keyword, author or details, default popular), searchQuery (required for search), keyword (required for keyword mode), author (required for author mode), packageNames (exact npm names, up to 1000, required for details mode), sortBy (popularity, quality, maintenance or optimal, default popularity) and maxResults (1 to 1000, default 50). Rows carry 27 fields: name, version, description, keywords, author_name, author_email, publisher_name, maintainers, license, homepage, repository_url, bugs_url, npm_url, downloads_weekly, downloads_monthly, dependents_count, dependencies, dev_dependencies, created_at, modified_at, has_types, node_version, score_final, score_quality, score_popularity, score_maintenance and scraped_at.
+- `npm-package-scraper.packages_summary`: run the same request and compute findings from the returned rows only: package_count, by_license, license_missing, with_types, without_types, downloads_weekly_stats and downloads_monthly_stats (count, min, max, mean, median, total), zero_weekly_downloads, zero_monthly_downloads, score_final/quality/popularity/maintenance statistics, dependents_count_stats, dependencies_stats, dev_dependencies_stats, with_dependencies, total_dependencies, with_dev_dependencies, total_dev_dependencies, dependency_lists_at_50, top_packages_by_weekly_downloads, top_packages_by_score_final, top_packages_by_dependencies, by_maintainer, maintainer_count, keywords, keyword_count, repository_hosts, by_publisher_name, by_author_name, date_range, field_coverage, missing_fields and first_record.
+
+## Who it is for
+
+Dependency auditing, supply-chain research, JavaScript and TypeScript ecosystem research, maintainer and keyword discovery, competitor package tracking, download trend snapshots, package dashboards and AI agents that need npm package data through an A2A interface or an Apify Actor run.
+
+## Pricing
+
+The underlying Apify Actor is pay-per-event: $0.00005 per Actor Start event (one per GB of run memory, minimum one) and $0.002 per saved dataset row on the Free tier, with lower event prices on paid plans ($0.000045/$0.0018 Bronze, $0.0000425/$0.0017 Silver, $0.00004/$0.0016 Gold). A 3-row details run at 256 MB costs about $0.00605 at Free list prices; a 10-row details run at 256 MB costs about $0.02005. The server requests 256 MB and a maxTotalChargeUsd cap per run. Live prices and terms: https://apify.com/benthepythondev/npm-package-scraper
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- JSON-LD: `/schema.jsonld`
+- Plain text map: `/llms.txt`
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-npm-package-scraper-a2a.git
+cd apify-npm-package-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding, JSONRPC interface at `/a2a`.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Default input: scrapeMode popular, sortBy popularity, maxResults 50.
+- Modes: popular, search, keyword, author and details. Search, keyword and author require their matching field; details requires packageNames.
+- Actor limits: 1 to 1000 package rows per run; packageNames capped at 1000 names and sliced by maxResults; details mode truncates dependencies and dev_dependencies at 50 each.
+- Search modes return downloads_weekly 0, downloads_monthly 0, license null, has_types false and dependents_count 0 on 2026-12-26; use details mode for real downloads, licenses, dependency lists and TypeScript flags.
+- score_final in search modes is npm's unbounded search score (lodash 2890.845 on run 9nCahb38fcLspYLOT); details mode leaves all score fields null.
+- An empty run returns the Actor's no_results marker row; the server drops it and completes with count 0 and a note.
+- A failed or timed-out Actor run ends the A2A task TASK_STATE_FAILED with the run message.
+- Live example: run `QO8AdsMUtKCUQT2lU` (2026-12-25T09:56:07.935Z, build 1.0.12, dataset `DhucFLYcNL4G62P5x`) returned 2 details rows for `{"scrapeMode":"details","packageNames":["express","zod"],"maxResults":2,"sortBy":"popularity"}`: express 5.3.0 with 214709236 weekly and 943020618 monthly downloads, 28 dependencies, MIT; zod 4.6.7 with 492505422 weekly and 2066457022 monthly downloads, has_types true, MIT.
+- Live search example: run `9nCahb38fcLspYLOT` (2026-12-11T23:13:17.072Z, build 1.0.12, dataset `HPZBRWJAPh8D0hV7N`) returned 3 rows (lodash, @types/lodash, lodash-es) with score_final 2890.845, 611.9827 and 610.75977.
+- Snapshot of the live Store (Actor version 1.0.12, 569 total runs, 3 total users, 0 users in the last 30 days, 1 of 1 SUCCEEDED public run in 30 days, 0 ratings): https://apify.com/benthepythondev/npm-package-scraper
+- npm terms of use: https://docs.npmjs.com/policies/terms/
+- Source: https://github.com/benthepythondev00/apify-npm-package-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"scrapeMode":"details","packageNames":["express","zod"],"maxResults":2}}]}}}
+```
+
+## Example summary task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-2","role":"ROLE_USER","parts":[{"data":{"skill":"npm-package-scraper.packages_summary","scrapeMode":"details","packageNames":["express","zod"],"maxResults":2}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or npm. The Actor page on apify.com is the authoritative source for pricing and terms.

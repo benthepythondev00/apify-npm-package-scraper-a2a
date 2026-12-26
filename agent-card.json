@@ -1,0 +1,97 @@
+{
+  "name": "📦 npm Package Scraper - Downloads & Dependencies",
+  "description": "Extract npm package data with download stats, dependencies, maintainers, and quality scores. Search by keyword, author, or get popular packages. Perfect for JavaScript ecosystem research, competitor tracking, and dependency analysis. Fast API-based extraction, pay-per-result.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-npm-package-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.12",
+  "documentationUrl": "https://apify.com/benthepythondev/npm-package-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "npm-package-scraper.get_packages",
+      "name": "Fetch npm package rows",
+      "description": "Fetch npm registry package data through the npm Package Scraper Apify Actor and return one flat row per package. Input maps directly to the Actor input schema: scrapeMode (popular, search, keyword, author or details; default popular), searchQuery (required for search), keyword (required for keyword mode), author (required for author mode), packageNames (exact npm names, up to 1000, required for details mode), sortBy (popularity, quality, maintenance or optimal; default popularity) and maxResults (1 to 1000, default 50). Every row carries 27 fields: name, version, description, keywords, author_name, author_email, publisher_name, maintainers, license, homepage, repository_url, bugs_url, npm_url, downloads_weekly, downloads_monthly, dependents_count, dependencies, dev_dependencies, created_at, modified_at, has_types, node_version, score_final, score_quality, score_popularity, score_maintenance and scraped_at. No npm account or API key is required beyond the Apify token; the Actor reads npm's public registry, search and downloads APIs.",
+      "tags": [
+        "npm",
+        "npm-registry",
+        "npm-package-scraper",
+        "javascript",
+        "typescript",
+        "package-data",
+        "downloads",
+        "dependencies",
+        "maintainers",
+        "license",
+        "apify"
+      ],
+      "examples": [
+        "Get npm package details for express and zod",
+        "Search npm for graphql packages, maxResults 10",
+        "Find npm packages with keyword cli, sort by popularity",
+        "List npm packages by sindresorhus, maxResults 20",
+        "{\"scrapeMode\": \"details\", \"packageNames\": [\"express\", \"lodash\"], \"maxResults\": 2}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "npm-package-scraper.packages_summary",
+      "name": "Summarize npm package rows",
+      "description": "Run the same npm Package Scraper request and return deterministic findings computed only from the returned rows: package count, license distribution and missing license count, TypeScript types coverage, weekly and monthly download statistics (count, min, max, mean, median, total), zero download counts, npm score statistics, dependent counts, dependency and dev-dependency statistics and truncation flags, top packages by weekly downloads, by score_final and by dependency count, maintainer, keyword, publisher and author counts, repository hosts, created and modified date range, per-field coverage, missing field counts and a first-record digest. No figure is estimated or invented, and missing values are never treated as zero.",
+      "tags": [
+        "npm",
+        "npm-registry",
+        "npm-package-scraper",
+        "package-analytics",
+        "dependency-analysis",
+        "downloads",
+        "summary",
+        "statistics",
+        "license",
+        "apify"
+      ],
+      "examples": [
+        "Summarize npm package licenses for express and zod",
+        "Which packages have the most weekly downloads and dependencies?",
+        "npm package statistics for express, zod and lodash",
+        "{\"skill\": \"npm-package-scraper.packages_summary\", \"scrapeMode\": \"details\", \"packageNames\": [\"express\", \"zod\"], \"maxResults\": 2}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-qiYwY5j3NVU9NUXrD-3tvSrmry5X-Gemini_Generated_Image_wibjvswibjvswibj.jpg"
+}

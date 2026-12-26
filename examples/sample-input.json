@@ -1,0 +1,9 @@
+{
+  "scrapeMode": "details",
+  "packageNames": [
+    "express",
+    "zod"
+  ],
+  "maxResults": 2,
+  "sortBy": "popularity"
+}

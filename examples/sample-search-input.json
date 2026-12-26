@@ -1,0 +1,6 @@
+{
+  "scrapeMode": "search",
+  "searchQuery": "lodash",
+  "maxResults": 3,
+  "sortBy": "popularity"
+}

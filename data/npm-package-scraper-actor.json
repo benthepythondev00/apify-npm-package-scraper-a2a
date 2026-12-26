@@ -1,0 +1,74 @@
+{
+  "actor": "benthepythondev/npm-package-scraper",
+  "actor_id": "qiYwY5j3NVU9NUXrD",
+  "name": "npm-package-scraper",
+  "title": "📦 npm Package Scraper - Downloads & Dependencies",
+  "username": "benthepythondev",
+  "description": "Extract npm package data with download stats, dependencies, maintainers, and quality scores. Search by keyword, author, or get popular packages. Perfect for JavaScript ecosystem research, competitor tracking, and dependency analysis. Fast API-based extraction, pay-per-result.",
+  "categories": [
+    "DEVELOPER_TOOLS",
+    "BUSINESS",
+    "AUTOMATION"
+  ],
+  "picture_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-qiYwY5j3NVU9NUXrD-3tvSrmry5X-Gemini_Generated_Image_wibjvswibjvswibj.jpg",
+  "store_url": "https://apify.com/benthepythondev/npm-package-scraper",
+  "version": "1.0.12",
+  "default_run_options": {
+    "build": "latest",
+    "memory_mbytes": 4096,
+    "timeout_secs": 3600
+  },
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "started_at": "2026-08-02T09:42:00.000Z",
+    "events": [
+      {
+        "key": "apify-actor-start",
+        "title": "Actor Start",
+        "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+        "price_usd_free": 5e-05,
+        "tier_prices_usd": {
+          "FREE": 5e-05,
+          "BRONZE": 4.5e-05,
+          "SILVER": 4.25e-05,
+          "GOLD": 4e-05
+        },
+        "primary": false,
+        "one_time": true
+      },
+      {
+        "key": "apify-default-dataset-item",
+        "title": "result",
+        "description": "Single result in the default dataset.",
+        "price_usd_free": 0.002,
+        "tier_prices_usd": {
+          "FREE": 0.002,
+          "BRONZE": 0.0018,
+          "SILVER": 0.0017,
+          "GOLD": 0.0016
+        },
+        "primary": true,
+        "one_time": false
+      }
+    ]
+  },
+  "example_input": {
+    "scrapeMode": "search",
+    "searchQuery": "lodash",
+    "maxResults": 3,
+    "sortBy": "popularity"
+  },
+  "stats": {
+    "total_runs": 569,
+    "total_users": 3,
+    "users_30d": 0,
+    "public_run_stats_30d": {
+      "ABORTED": 0,
+      "FAILED": 0,
+      "SUCCEEDED": 1,
+      "TIMED-OUT": 0,
+      "TOTAL": 1
+    }
+  },
+  "generated_at": "2026-12-26T19:32:21Z"
+}

@@ -1,0 +1,506 @@
+[
+  {
+    "name": "📦 npm Package Scraper - Downloads & Dependencies",
+    "description": "Extract npm package data with download stats, dependencies, maintainers, and quality scores. Search by keyword, author, or get popular packages. Perfect for JavaScript ecosystem research, competitor tracking, and dependency analysis. Fast API-based extraction, pay-per-result.",
+    "url": "https://apify-npm-package-scraper-a2a.example.com/a2a",
+    "version": "1.0.12",
+    "capabilities": [
+      {
+        "name": "get_packages",
+        "description": "Fetch npm package rows and return one flat row per package with name, version, description, keywords, author, publisher, maintainers, license, homepage, repository and bugs links, weekly and monthly downloads, dependents count, dependencies, dev dependencies, created and modified dates, TypeScript types flag, Node version, npm scores and scraped_at.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "scrapeMode": {
+              "type": "string",
+              "enum": [
+                "popular",
+                "search",
+                "keyword",
+                "author",
+                "details"
+              ],
+              "default": "popular",
+              "description": "What to collect: popular (broad npm searches merged and sorted by weekly downloads), search (npm free-text search, requires searchQuery), keyword (npm keyword/tag search, requires keyword), author (packages by a maintainer username, requires author) or details (exact package names read from the full registry record, requires packageNames)."
+            },
+            "searchQuery": {
+              "type": "string",
+              "description": "Search term for scrapeMode search (for example react, express or typescript). Required and non-blank for search mode."
+            },
+            "keyword": {
+              "type": "string",
+              "description": "npm keyword or tag for scrapeMode keyword (for example cli, framework or testing). Sent to npm as keywords:<keyword>. Required and non-blank for keyword mode."
+            },
+            "author": {
+              "type": "string",
+              "description": "npm author or maintainer username for scrapeMode author (for example sindresorhus). Sent to npm as maintainer:<author>. Required and non-blank for author mode."
+            },
+            "packageNames": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 1000,
+              "description": "Exact npm package names read from the full registry record (required for details mode), up to 1000 names. Scoped names such as @types/lodash work. The Actor reads the first maxResults names and skips names the registry does not know."
+            },
+            "sortBy": {
+              "type": "string",
+              "enum": [
+                "popularity",
+                "quality",
+                "maintenance",
+                "optimal"
+              ],
+              "default": "popularity",
+              "description": "Ranking weight forwarded to npm search for search, keyword and author modes: popularity, quality, maintenance or optimal. The Actor sends npm popularity, quality or maintenance 1.0 and nothing for optimal."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 50,
+              "description": "Maximum package rows saved per run, 1 to 1000 (default 50). In details mode it also caps how many packageNames are read. popular mode stops once the first broad search fills the cap."
+            }
+          },
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One npm package row with up to 27 fields: name, version, description, keywords, author_name, author_email, publisher_name, maintainers, license, homepage, repository_url, bugs_url, npm_url, downloads_weekly, downloads_monthly, dependents_count, dependencies, dev_dependencies, created_at, modified_at, has_types, node_version, score_final, score_quality, score_popularity, score_maintenance, scraped_at. Fields missing in a mode stay null, false, 0 or an empty list as documented and are not invented. Counts are npm public values at scrape time."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "packages_summary",
+        "description": "Aggregate returned npm package rows: package count, license distribution, TypeScript types coverage, download and score statistics, dependency statistics, top packages by downloads, score and dependency count, maintainer, keyword, publisher and author counts, repository hosts, date range, field coverage and missing fields.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "scrapeMode": {
+              "type": "string",
+              "enum": [
+                "popular",
+                "search",
+                "keyword",
+                "author",
+                "details"
+              ],
+              "default": "popular",
+              "description": "What to collect: popular (broad npm searches merged and sorted by weekly downloads), search (npm free-text search, requires searchQuery), keyword (npm keyword/tag search, requires keyword), author (packages by a maintainer username, requires author) or details (exact package names read from the full registry record, requires packageNames)."
+            },
+            "searchQuery": {
+              "type": "string",
+              "description": "Search term for scrapeMode search (for example react, express or typescript). Required and non-blank for search mode."
+            },
+            "keyword": {
+              "type": "string",
+              "description": "npm keyword or tag for scrapeMode keyword (for example cli, framework or testing). Sent to npm as keywords:<keyword>. Required and non-blank for keyword mode."
+            },
+            "author": {
+              "type": "string",
+              "description": "npm author or maintainer username for scrapeMode author (for example sindresorhus). Sent to npm as maintainer:<author>. Required and non-blank for author mode."
+            },
+            "packageNames": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 1000,
+              "description": "Exact npm package names read from the full registry record (required for details mode), up to 1000 names. Scoped names such as @types/lodash work. The Actor reads the first maxResults names and skips names the registry does not know."
+            },
+            "sortBy": {
+              "type": "string",
+              "enum": [
+                "popularity",
+                "quality",
+                "maintenance",
+                "optimal"
+              ],
+              "default": "popularity",
+              "description": "Ranking weight forwarded to npm search for search, keyword and author modes: popularity, quality, maintenance or optimal. The Actor sends npm popularity, quality or maintenance 1.0 and nothing for optimal."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 50,
+              "description": "Maximum package rows saved per run, 1 to 1000 (default 50). In details mode it also caps how many packageNames are read. popular mode stops once the first broad search fills the cap."
+            }
+          },
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "package_count": {
+                  "type": "integer"
+                },
+                "by_license": {
+                  "type": "object"
+                },
+                "license_missing": {
+                  "type": "integer"
+                },
+                "with_types": {
+                  "type": "integer"
+                },
+                "without_types": {
+                  "type": "integer"
+                },
+                "downloads_weekly_stats": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    },
+                    "median": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "downloads_monthly_stats": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    },
+                    "median": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "zero_weekly_downloads": {
+                  "type": "integer"
+                },
+                "zero_monthly_downloads": {
+                  "type": "integer"
+                },
+                "score_final_stats": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    },
+                    "median": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "score_quality_stats": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    },
+                    "median": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "score_popularity_stats": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    },
+                    "median": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "score_maintenance_stats": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    },
+                    "median": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "dependents_count_stats": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    },
+                    "median": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "dependencies_stats": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    },
+                    "median": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "dev_dependencies_stats": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    },
+                    "median": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "with_dependencies": {
+                  "type": "integer"
+                },
+                "total_dependencies": {
+                  "type": "integer"
+                },
+                "with_dev_dependencies": {
+                  "type": "integer"
+                },
+                "total_dev_dependencies": {
+                  "type": "integer"
+                },
+                "dependency_lists_at_50": {
+                  "type": "integer"
+                },
+                "top_packages_by_weekly_downloads": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "top_packages_by_score_final": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "top_packages_by_dependencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "by_maintainer": {
+                  "type": "object"
+                },
+                "maintainer_count": {
+                  "type": "integer"
+                },
+                "keywords": {
+                  "type": "object"
+                },
+                "keyword_count": {
+                  "type": "integer"
+                },
+                "repository_hosts": {
+                  "type": "object"
+                },
+                "by_publisher_name": {
+                  "type": "object"
+                },
+                "by_author_name": {
+                  "type": "object"
+                },
+                "date_range": {
+                  "type": "object"
+                },
+                "field_coverage": {
+                  "type": "object"
+                },
+                "missing_fields": {
+                  "type": "object"
+                },
+                "first_record": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-qiYwY5j3NVU9NUXrD-3tvSrmry5X-Gemini_Generated_Image_wibjvswibjvswibj.jpg",
+    "agent_card_url": "https://apify-npm-package-scraper-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/npm-package-scraper"
+  }
+]
